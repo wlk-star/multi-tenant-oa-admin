@@ -1,4 +1,4 @@
-import type { Recordable, UserInfo } from '@vben/types';
+import type { UserInfo } from '@vben/types';
 
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
@@ -10,6 +10,7 @@ import { resetAllStores, useAccessStore, useUserStore } from '@vben/stores';
 import { ElNotification } from 'element-plus';
 import { defineStore } from 'pinia';
 
+import type { AuthApi } from '#/api/core/auth';
 import { getAccessCodesApi, getUserInfoApi, loginApi, logoutApi } from '#/api';
 import { $t } from '#/locales';
 
@@ -23,33 +24,67 @@ export const useAuthStore = defineStore('auth', () => {
   /**
    * 异步处理登录操作
    * Asynchronously handle the login process
-   * @param params 登录表单数据
+   * @param params 登录表单数据，包含 username, password, tenantId
    */
   async function authLogin(
-    params: Recordable<any>,
+    params: AuthApi.LoginParams,
     onSuccess?: () => Promise<void> | void,
   ) {
     // 异步处理用户登录操作并获取 accessToken
     let userInfo: null | UserInfo = null;
     try {
       loginLoading.value = true;
-      const { accessToken } = await loginApi(params);
+
+      // 调用登录接口，后端返回 accessToken 和用户信息
+      const loginResult = await loginApi(params);
 
       // 如果成功获取到 accessToken
-      if (accessToken) {
+      if (loginResult.accessToken) {
         // 将 accessToken 存储到 accessStore 中
-        accessStore.setAccessToken(accessToken);
+        accessStore.setAccessToken(loginResult.accessToken);
 
-        // 获取用户信息并存储到 accessStore 中
-        const [fetchUserInfoResult, accessCodes] = await Promise.all([
-          fetchUserInfo(),
-          getAccessCodesApi(),
-        ]);
+        // 从登录结果中获取用户信息
+        const backendUser = loginResult.user;
 
-        userInfo = fetchUserInfoResult;
+        // 转换为前端需要的 UserInfo 格式
+        userInfo = {
+          avatar: '',
+          desc: '',
+          homePath: preferences.app.defaultHomePath,
+          realName: backendUser.username,
+          roles: [],
+          token: loginResult.accessToken,
+          userId: backendUser.id,
+          username: backendUser.username,
+        };
 
         userStore.setUserInfo(userInfo);
-        accessStore.setAccessCodes(accessCodes);
+
+        // 获取用户完整信息（包含角色等）
+        try {
+          const fullUserInfo = await getUserInfoApi();
+          userStore.setUserInfo({
+            ...userInfo,
+            ...fullUserInfo,
+            avatar: fullUserInfo.avatar ?? userInfo.avatar,
+            desc: fullUserInfo.desc ?? userInfo.desc,
+            homePath: fullUserInfo.homePath ?? userInfo.homePath,
+            realName: fullUserInfo.realName ?? userInfo.realName,
+            token: fullUserInfo.token ?? userInfo.token,
+          });
+          userInfo = userStore.userInfo as UserInfo;
+        } catch {
+          // 如果获取完整信息失败，使用登录返回的基本信息
+        }
+
+        // 获取用户权限码
+        try {
+          const accessCodes = await getAccessCodesApi();
+          accessStore.setAccessCodes(accessCodes);
+        } catch {
+          // 获取权限码失败，使用空数组
+          accessStore.setAccessCodes([]);
+        }
 
         if (accessStore.loginExpired) {
           accessStore.setLoginExpired(false);
@@ -57,7 +92,7 @@ export const useAuthStore = defineStore('auth', () => {
           onSuccess
             ? await onSuccess?.()
             : await router.push(
-                userInfo.homePath || preferences.app.defaultHomePath,
+                userInfo?.homePath || preferences.app.defaultHomePath,
               );
         }
 
@@ -100,7 +135,14 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function fetchUserInfo() {
     const userInfo = await getUserInfoApi();
-    userStore.setUserInfo(userInfo);
+    userStore.setUserInfo({
+      ...userInfo,
+      avatar: userInfo.avatar ?? '',
+      desc: userInfo.desc ?? '',
+      homePath: userInfo.homePath ?? preferences.app.defaultHomePath,
+      realName: userInfo.realName ?? userInfo.username,
+      token: userInfo.token ?? '',
+    });
     return userInfo;
   }
 

@@ -1,0 +1,138 @@
+要区分PC表单和移动表单
+
+{
+  "formId": "form_001",
+  "formName": "请假申请表单",
+  "version": "1.0",
+  "tenantId": "tenant_001",
+  "createUser": "user_001",
+  "createTime": "2026-01-22T10:00:00Z",
+  "modifyUser": "user_001",
+  "modifyTime": "2026-01-22T10:00:00Z",
+  "viewPermissions": ["role_001", "role_002"],
+  "editPermissions": ["role_001"],
+  "printPermissions": ["role_001", "role_002"],
+  
+  "pcLayout": {
+    "rows": 3,
+    "columns": 2,
+    "cells": [
+      {
+        "row": 1,
+        "col": 1,
+        "rowSpan": 1,
+        "colSpan": 2,
+        "control": {
+          "controlId": "ctrl_001",
+          "controlType": "select",
+          "dataItemCode": "item_001",
+          "label": "请假类型",
+          "width": "100%",
+          "height": 40,
+          "required": true,
+          "placeholder": "请选择请假类型",
+          "defaultValue": "事假",
+          "displayCondition": "${item_005} == '是'}",
+          "editPermissions": ["role_001"],
+          "validationRules": {
+            "type": "required",
+            "message": "请假类型不能为空"
+          },
+          "linkRules": {
+            "sourceControl": "ctrl_001",
+            "action": "update",
+            "targetControls": ["ctrl_002"]
+          }
+        }
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "rowSpan": 1,
+        "colSpan": 1,
+        "control": {
+          "controlId": "ctrl_002",
+          "controlType": "date",
+          "dataItemCode": "item_002",
+          "label": "开始日期",
+          "width": "100%",
+          "height": 40,
+          "required": true
+        }
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "rowSpan": 1,
+        "colSpan": 1,
+        "control": {
+          "controlId": "ctrl_003",
+          "controlType": "number",
+          "dataItemCode": "item_004",
+          "label": "请假天数",
+          "width": "100%",
+          "height": 40,
+          "required": true,
+          "validationRules": {
+            "type": "range",
+            "min": 1,
+            "max": 365,
+            "message": "请假天数范围：1-365"
+          }
+        }
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "rowSpan": 1,
+        "colSpan": 2,
+        "control": {
+          "controlId": "ctrl_004",
+          "controlType": "textarea",
+          "dataItemCode": "item_005",
+          "label": "请假原因",
+          "width": "100%",
+          "height": 100,
+          "required": true
+        }
+      }
+    ]
+  },
+  
+  "mobileLayout": {
+    "rows": 4,
+    "columns": 1,
+    "cells": [
+      {
+        "row": 1,
+        "col": 1,
+        "rowSpan": 1,
+        "colSpan": 1,
+        "control": {
+          "controlId": "ctrl_001",
+          "controlType": "select",
+          "dataItemCode": "item_001",
+          "label": "请假类型",
+          "width": "100%",
+          "height": 40,
+          "required": true
+        }
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "rowSpan": 1,
+        "colSpan": 1,
+        "control": {
+          "controlId": "ctrl_002",
+          "controlType": "date",
+          "dataItemCode": "item_002",
+          "label": "开始日期",
+          "width": "100%",
+          "height": 40,
+          "required": true
+        }
+      }
+    ]
+  }
+}

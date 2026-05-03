@@ -1,0 +1,180 @@
+{
+  "processId": "process_001",
+  "processName": "请假审批流程",
+  "processCode": "LEAVE_APPROVAL",
+  "processTitle": "员工请假审批",
+  "description": "员工请假审批流程",
+  "processType": "固定流程",
+  "isSystemProcess": false,
+  "tenantId": "tenant_001",
+  "createUser": "user_001",
+  "createTime": "2026-01-22T10:00:00Z",
+  "modifyUser": "user_001",
+  "modifyTime": "2026-01-22T10:00:00Z",
+  
+  "nodes": [
+    {
+      "nodeId": "node_start",
+      "nodeCode": "start",
+      "nodeName": "开始",
+      "nodeType": "start",
+      "position": {
+        "x": 100,
+        "y": 50
+      },
+      "dataPermissions": {
+        "read": ["*"],
+        "write": []
+      },
+      "externalNotification": {
+        "enabled": false
+      }
+    },
+    {
+      "nodeId": "node_001",
+      "nodeCode": "manager_approve",
+      "nodeName": "部门经理审批",
+      "nodeType": "manual",
+      "taskFormId": "form_001",
+      "position": {
+        "x": 300,
+        "y": 50
+      },
+      "participantConfig": {
+        "type": "指定岗位成员",
+        "rule": "发起人上级",
+        "orgId": null,
+        "postId": "post_001",
+        "roleId": null,
+        "userIdList": [3]
+      },
+      "dataPermissions": {
+        "read": ["item_001", "item_002"],
+        "write": ["item_003"],
+        "hidden": []
+      },
+      "externalNotification": {
+        "enabled": true,
+        "externalSystems": ["ERP"],
+        "triggerTiming": ["审批通过", "审批拒绝"],
+        "syncDataType": "审批数据",
+        "apiUrl": "https://aaa.aaa.com/api/sync",
+        "encryption": "AES",
+        "authentication": "Bearer"
+      }
+    },
+    {
+      "nodeId": "node_002",
+      "nodeCode": "condition_check",
+      "nodeName": "请假天数判断",
+      "nodeType": "condition",
+      "position": {
+        "x": 500,
+        "y": 50
+      },
+      "conditions": [
+        {
+          "conditionId": "cond_001",
+          "conditionName": "大于3天",
+          "expression": "${item_004} > 3",
+          "targetNode": "node_003",
+          "priority": 1
+        },
+        {
+          "conditionId": "cond_002",
+          "conditionName": "小于等于3天",
+          "expression": "${item_004} <= 3",
+          "targetNode": "node_end",
+          "priority": 2
+        }
+      ],
+      "defaultTargetNode": "node_end"
+    },
+    {
+      "nodeId": "node_003",
+      "nodeCode": "director_approve",
+      "nodeName": "总监审批",
+      "nodeType": "manual",
+      "taskFormId": "form_001",
+      "position": {
+        "x": 700,
+        "y": 50
+      },
+      "participantConfig": {
+        "type": "发起人部门负责人",
+        "rule": "发起人部门负责人",
+        "orgId": null,
+        "postId": null,
+        "roleId": null,
+        "userIdList": [4]
+      },
+      "dataPermissions": {
+        "read": ["item_001", "item_002"],
+        "write": ["item_003"],
+        "hidden": []
+      }
+    },
+    {
+      "nodeId": "node_004",
+      "nodeCode": "send_message",
+      "nodeName": "发送通知",
+      "nodeType": "message",
+      "position": {
+        "x": 900,
+        "y": 50
+      },
+      "messageConfig": {
+        "messageType": "站内消息",
+        "receiverConfig": {
+          "type": "发起人",
+          "receiverList": []
+        },
+        "messageTemplateId": "template_001",
+        "messageContent": "您的请假申请已审批通过"
+      }
+    },
+    {
+      "nodeId": "node_end",
+      "nodeCode": "end",
+      "nodeName": "结束",
+      "nodeType": "end",
+      "position": {
+        "x": 1100,
+        "y": 50
+      }
+    }
+  ],
+  
+  "edges": [
+    {
+      "sourceNodeId": "node_start",
+      "targetNodeId": "node_001",
+      "condition": ""
+    },
+    {
+      "sourceNodeId": "node_001",
+      "targetNodeId": "node_002",
+      "condition": ""
+    },
+    {
+      "sourceNodeId": "node_002",
+      "targetNodeId": "node_003",
+      "condition": "cond_001"
+    },
+    {
+      "sourceNodeId": "node_002",
+      "targetNodeId": "node_end",
+      "condition": "cond_002"
+    },
+    {
+      "sourceNodeId": "node_003",
+      "targetNodeId": "node_end",
+      "condition": ""
+    },
+    {
+      "sourceNodeId": "node_end",
+      "targetNodeId": "node_004",
+      "condition": ""
+    }
+  ]
+}
