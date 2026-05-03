@@ -7,7 +7,7 @@
 
 [![license](https://img.shields.io/github/license/anncwb/vue-vben-admin.svg)](LICENSE)
 
-  <h1>Vue Vben Admin</h1>
+  <h1>MultiTenant OA Admin</h1>
 </div>
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vbenjs_vue-vben-admin&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vbenjs_vue-vben-admin) ![codeql](https://github.com/vbenjs/vue-vben-admin/actions/workflows/codeql.yml/badge.svg) ![build](https://github.com/vbenjs/vue-vben-admin/actions/workflows/build.yml/badge.svg) ![ci](https://github.com/vbenjs/vue-vben-admin/actions/workflows/ci.yml/badge.svg) ![deploy](https://github.com/vbenjs/vue-vben-admin/actions/workflows/deploy.yml/badge.svg)
@@ -16,7 +16,9 @@
 
 ## 简介
 
-Vue Vben Admin 是 Vue Vben Admin 的升级版本。作为一个免费开源的中后台模板，它采用了最新的 Vue 3、Vite、TypeScript 等主流技术开发，开箱即用，可用于中后台前端开发，也适合学习参考。
+MultiTenant OA Admin 是一个基于 `Vue 3`、`TypeScript` 和 `Vben Admin` 构建的多租户 OA 后台系统。
+
+它为不同企业租户提供统一平台下的独立使用空间，每个租户都可以维护各自的用户、角色、部门、菜单、权限和业务数据，同时由平台统一提供登录认证、权限控制、系统配置与后台管理能力。
 
 ## 升级提示
 
@@ -24,11 +26,10 @@ Vue Vben Admin 是 Vue Vben Admin 的升级版本。作为一个免费开源的�
 
 ## 特性
 
-- **最新技术栈**：使用 Vue3/vite 等前端前沿技术开发
-- **TypeScript**：应用程序级 JavaScript 的语言
-- **主题**：提供多套主题色彩，可配置自定义主题
-- **国际化**：内置完善的国际化方案
-- **权限**：内置完善的动态路由权限生成方案
+- **现代技术栈**：基于 Vue 3、Vite 和 TypeScript 构建
+- **多租户隔离**：支持租户级用户、组织、角色、菜单与数据隔离
+- **统一平台治理**：集中提供认证、授权与后台管理能力
+- **可配置界面**：内置主题、布局与国际化支持
 
 ## 预览
 

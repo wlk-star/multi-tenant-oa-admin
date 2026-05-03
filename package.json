@@ -1,7 +1,8 @@
 {
-  "name": "vben-admin-monorepo",
+  "name": "multi-tenant-oa-admin",
   "version": "5.7.0",
   "private": true,
+  "description": "A multi-tenant OA admin platform built with Vue 3, TypeScript, and Vben Admin.",
   "keywords": [
     "monorepo",
     "turbo",
@@ -14,9 +15,9 @@
     "vue vben admin pro",
     "vue3"
   ],
-  "homepage": "https://github.com/vbenjs/vue-vben-admin",
-  "bugs": "https://github.com/vbenjs/vue-vben-admin/issues",
-  "repository": "vbenjs/vue-vben-admin.git",
+  "homepage": "https://github.com/wlk-star/vue-vben-admin",
+  "bugs": "https://github.com/wlk-star/vue-vben-admin/issues",
+  "repository": "wlk-star/vue-vben-admin.git",
   "license": "MIT",
   "author": {
     "name": "vben",

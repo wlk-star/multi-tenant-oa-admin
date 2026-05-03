@@ -7,7 +7,7 @@
 
 [![license](https://img.shields.io/github/license/anncwb/vue-vben-admin.svg)](LICENSE)
 
-  <h1>Vue Vben Admin</h1>
+  <h1>MultiTenant OA Admin</h1>
 </div>
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vbenjs_vue-vben-admin&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vbenjs_vue-vben-admin) [![codeql](https://github.com/vbenjs/vue-vben-admin/actions/workflows/codeql.yml/badge.svg)](https://github.com/vbenjs/vue-vben-admin/actions/workflows/codeql.yml) [![build](https://github.com/vbenjs/vue-vben-admin/actions/workflows/build.yml/badge.svg)](https://github.com/vbenjs/vue-vben-admin/actions/workflows/build.yml) [![ci](https://github.com/vbenjs/vue-vben-admin/actions/workflows/ci.yml/badge.svg)](https://github.com/vbenjs/vue-vben-admin/actions/workflows/ci.yml) [![deploy](https://github.com/vbenjs/vue-vben-admin/actions/workflows/deploy.yml/badge.svg)](https://github.com/vbenjs/vue-vben-admin/actions/workflows/deploy.yml)
@@ -16,7 +16,9 @@
 
 ## Introduction
 
-Vue Vben Admin is a free and open source middle and back-end template. Using the latest `vue3`, `vite`, `TypeScript` and other mainstream technology development, the out-of-the-box middle and back-end front-end solutions can also be used for learning reference.
+MultiTenant OA Admin is a multi-tenant OA admin platform built with `Vue 3`, `TypeScript`, and `Vben Admin`.
+
+It provides multiple enterprise tenants with a shared platform and isolated spaces, so each tenant can manage its own users, roles, departments, menus, permissions, and business data independently while the platform keeps unified authentication, authorization, and administration capabilities.
 
 ## Upgrade Notice
 
@@ -24,11 +26,10 @@ This is the latest version, 5.0, and it is not compatible with previous versions
 
 ## Features
 
-- **Latest Technology Stack**: Developed with cutting-edge front-end technologies like Vue 3 and Vite
-- **TypeScript**: A language for application-scale JavaScript
-- **Themes**: Multiple theme colors available with customizable options
-- **Internationalization**: Comprehensive built-in internationalization support
-- **Permissions**: Built-in solution for dynamic route-based permission generation
+- **Modern Stack**: Built with Vue 3, Vite, and TypeScript
+- **Multi-Tenant Isolation**: Separate tenant-level users, organizations, roles, menus, and data
+- **Unified Platform Control**: Centralized authentication, authorization, and system administration
+- **Configurable UI**: Theme, layout, and internationalization support out of the box
 
 ## Preview
 
