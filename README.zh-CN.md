@@ -1,16 +1,16 @@
 <div align="center">
-  <a href="https://github.com/anncwb/vue-vben-admin">
+  <a href="https://github.com/wlk-star/multi-tenant-oa-admin">
     <img alt="VbenAdmin Logo" width="215" src="https://unpkg.com/@vbenjs/static-source@0.1.7/source/logo-v1.webp">
   </a>
   <br>
   <br>
 
-[![license](https://img.shields.io/github/license/anncwb/vue-vben-admin.svg)](LICENSE)
+[![license](https://img.shields.io/github/license/wlk-star/multi-tenant-oa-admin.svg)](LICENSE)
 
   <h1>MultiTenant OA Admin</h1>
 </div>
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vbenjs_vue-vben-admin&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vbenjs_vue-vben-admin) ![codeql](https://github.com/vbenjs/vue-vben-admin/actions/workflows/codeql.yml/badge.svg) ![build](https://github.com/vbenjs/vue-vben-admin/actions/workflows/build.yml/badge.svg) ![ci](https://github.com/vbenjs/vue-vben-admin/actions/workflows/ci.yml/badge.svg) ![deploy](https://github.com/vbenjs/vue-vben-admin/actions/workflows/deploy.yml/badge.svg)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=wlk-star_multi-tenant-oa-admin&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=wlk-star_multi-tenant-oa-admin) ![codeql](https://github.com/wlk-star/multi-tenant-oa-admin/actions/workflows/codeql.yml/badge.svg) ![build](https://github.com/wlk-star/multi-tenant-oa-admin/actions/workflows/build.yml/badge.svg) ![ci](https://github.com/wlk-star/multi-tenant-oa-admin/actions/workflows/ci.yml/badge.svg) ![deploy](https://github.com/wlk-star/multi-tenant-oa-admin/actions/workflows/deploy.yml/badge.svg)
 
 **中文** | [English](./README.md) | [日本語](./README.ja-JP.md)
 
@@ -22,7 +22,7 @@ MultiTenant OA Admin 是一个基于 `Vue 3`、`TypeScript` 和 `Vben Admin` 构
 
 ## 升级提示
 
-该版本为最新版本 `5.0`，与其他版本不兼容，如果你是新项目，建议使用最新版本。如果你想查看旧版本，请使用 [v2 分支](https://github.com/vbenjs/vue-vben-admin/tree/v2)
+该版本为最新版本 `5.0`，与其他版本不兼容，如果你是新项目，建议使用最新版本。如果你想查看旧版本，请使用 [v2 分支](https://github.com/wlk-star/multi-tenant-oa-admin/tree/v2)
 
 ## 特性
 
@@ -47,7 +47,7 @@ MultiTenant OA Admin 是一个基于 `Vue 3`、`TypeScript` 和 `Vben Admin` 构
 
 在 Gitpod（适用于 GitHub 的免费在线开发环境）中打开项目，并立即开始编码。
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/vbenjs/vue-vben-admin)
+[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/wlk-star/multi-tenant-oa-admin)
 
 ## 文档
 
@@ -58,13 +58,13 @@ MultiTenant OA Admin 是一个基于 `Vue 3`、`TypeScript` 和 `Vben Admin` 构
 1. 获取项目代码
 
 ```bash
-git clone https://github.com/vbenjs/vue-vben-admin.git
+git clone https://github.com/wlk-star/multi-tenant-oa-admin.git
 ```
 
 2. 安装依赖
 
 ```bash
-cd vue-vben-admin
+cd multi-tenant-oa-admin
 npm i -g corepack
 pnpm install
 ```
@@ -83,11 +83,11 @@ pnpm build
 
 ## 更新日志
 
-[CHANGELOG](https://github.com/vbenjs/vue-vben-admin/releases)
+[CHANGELOG](https://github.com/wlk-star/multi-tenant-oa-admin/releases)
 
 ## 如何贡献
 
-非常欢迎你的加入！[提一个 Issue](https://github.com/anncwb/vue-vben-admin/issues/new/choose) 或者提交一个 Pull Request。
+非常欢迎你的加入！[提一个 Issue](https://github.com/wlk-star/multi-tenant-oa-admin/issues/new/choose) 或者提交一个 Pull Request。
 
 **Pull Request 流程：**
 
@@ -125,11 +125,11 @@ pnpm build
 
 ## 维护者
 
-[@Vben](https://github.com/anncwb)
+[@wlk-star](https://github.com/wlk-star)
 
 ## Star 历史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=vbenjs/vue-vben-admin&type=Date)](https://star-history.com/#vbenjs/vue-vben-admin&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=wlk-star/multi-tenant-oa-admin&type=Date)](https://star-history.com/#wlk-star/multi-tenant-oa-admin&Date)
 
 ## 捐赠
 
@@ -141,18 +141,18 @@ pnpm build
 
 ## 贡献者
 
-<a href="https://openomy.app/github/vbenjs/vue-vben-admin" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.app/svg?repo=vbenjs/vue-vben-admin&chart=bubble&latestMonth=3" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
+<a href="https://openomy.app/github/wlk-star/multi-tenant-oa-admin" target="_blank" style="display: block; width: 100%;" align="center">
+  <img src="https://openomy.app/svg?repo=wlk-star/multi-tenant-oa-admin&chart=bubble&latestMonth=3" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
  </a>
 
-<a href="https://github.com/vbenjs/vue-vben-admin/graphs/contributors">
-  <img alt="Contributors" src="https://contrib.rocks/image?repo=vbenjs/vue-vben-admin" />
+<a href="https://github.com/wlk-star/multi-tenant-oa-admin/graphs/contributors">
+  <img alt="Contributors" src="https://contrib.rocks/image?repo=wlk-star/multi-tenant-oa-admin" />
 </a>
 
 ## Discord
 
-- [Github Discussions](https://github.com/anncwb/vue-vben-admin/discussions)
+- [Github Discussions](https://github.com/wlk-star/multi-tenant-oa-admin/discussions)
 
 ## 许可证
 
-[MIT © Vben-2020](./LICENSE)
+[MIT © wlk-star](./LICENSE)

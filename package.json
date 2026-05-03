@@ -15,14 +15,14 @@
     "vue vben admin pro",
     "vue3"
   ],
-  "homepage": "https://github.com/wlk-star/vue-vben-admin",
-  "bugs": "https://github.com/wlk-star/vue-vben-admin/issues",
-  "repository": "wlk-star/vue-vben-admin.git",
+  "homepage": "https://github.com/wlk-star/multi-tenant-oa-admin",
+  "bugs": "https://github.com/wlk-star/multi-tenant-oa-admin/issues",
+  "repository": "wlk-star/multi-tenant-oa-admin.git",
   "license": "MIT",
   "author": {
-    "name": "vben",
-    "email": "ann.vben@gmail.com",
-    "url": "https://github.com/anncwb"
+    "name": "wlk-star",
+    "email": "70566609+wlk-star@users.noreply.github.com",
+    "url": "https://github.com/wlk-star"
   },
   "type": "module",
   "scripts": {

@@ -2,17 +2,17 @@
   "name": "@vben/web-ele",
   "version": "5.7.0",
   "homepage": "https://vben.pro",
-  "bugs": "https://github.com/vbenjs/vue-vben-admin/issues",
+  "bugs": "https://github.com/wlk-star/multi-tenant-oa-admin/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vbenjs/vue-vben-admin.git",
+    "url": "git+https://github.com/wlk-star/multi-tenant-oa-admin.git",
     "directory": "apps/web-ele"
   },
   "license": "MIT",
   "author": {
-    "name": "vben",
-    "email": "ann.vben@gmail.com",
-    "url": "https://github.com/anncwb"
+    "name": "wlk-star",
+    "email": "70566609+wlk-star@users.noreply.github.com",
+    "url": "https://github.com/wlk-star"
   },
   "type": "module",
   "scripts": {
